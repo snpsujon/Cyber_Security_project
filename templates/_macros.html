@@ -1,0 +1,27 @@
+{% macro field(f, type=None, id=None) %}
+  <div class="mb-3">
+    {{ f.label(class="form-label") }}
+    {{ f(class="form-control" + (" is-invalid" if f.errors else ""), id=id or f.id, autocomplete="off") }}
+    {% for e in f.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+  </div>
+{% endmacro %}
+
+{# Live meter (filled by static/strength.js) plus the server's verdict after a rejected submit. #}
+{% macro strength_panel(strength) %}
+  <div id="strength-panel" class="mb-3">
+    <div class="progress" style="height: 10px">
+      <div id="strength-bar" class="progress-bar" role="progressbar" style="width: 0%"></div>
+    </div>
+    <div class="small mt-1">
+      <strong id="strength-label">Start typing a password</strong>
+      <span id="strength-time" class="text-muted"></span>
+    </div>
+    <ul id="strength-feedback" class="small text-danger mb-0"></ul>
+  </div>
+  {% if strength %}
+    <div class="alert alert-danger">
+      <strong>Rejected: {{ strength.label }}</strong> (score {{ strength.score }}/4)
+      <ul class="mb-0">{% for line in strength.feedback %}<li>{{ line }}</li>{% endfor %}</ul>
+    </div>
+  {% endif %}
+{% endmacro %}

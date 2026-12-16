@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Access denied · Secure Login Portal{% endblock %}
+{% block content %}
+<div class="card p-4 border-start border-danger border-4">
+  <h1 class="h4 text-danger">&#9940; 403 — Access denied</h1>
+  <p>This page needs the <code>{{ permission }}</code> permission.
+     Your role, <span class="badge role-{{ user.role }}">{{ user.role }}</span>, does not have it.</p>
+  <p class="small text-muted mb-0">This attempt has been recorded in the security access log.</p>
+</div>
+{% endblock %}

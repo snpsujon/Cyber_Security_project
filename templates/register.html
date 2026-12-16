@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field, strength_panel %}
+{% block title %}Register · Secure Login Portal{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card p-4">
+      <h1 class="h4 mb-3">Create an account</h1>
+      <p class="small text-muted">New accounts start with the <strong>guest</strong> role. Passwords must score
+        <strong>Strong</strong> (3/4) or better.</p>
+      <form method="post">
+        {{ form.hidden_tag() }}
+        {{ field(form.username, id="username") }}
+        {{ field(form.password, id="password") }}
+        {{ strength_panel(strength) }}
+        {{ field(form.confirm) }}
+        <button class="btn btn-primary w-100">Register</button>
+      </form>
+      <p class="small mt-3 mb-0">Already registered? <a href="{{ url_for('login') }}">Log in</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='strength.js') }}"></script>{% endblock %}

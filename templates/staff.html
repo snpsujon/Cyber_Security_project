@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Staff area · Secure Login Portal{% endblock %}
+{% block content %}
+<div class="card p-4">
+  <h1 class="h4">Staff area — team reports</h1>
+  <p class="small text-muted">Visible to roles with <code>view_staff_area</code>: staff and admin.</p>
+  <table class="table mb-0">
+    <thead><tr><th>Team</th><th>Tickets</th><th>Resolved</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for r in reports %}
+      <tr><td>{{ r.team }}</td><td>{{ r.tickets }}</td><td>{{ r.resolved }}</td>
+        <td><span class="badge {{ 'bg-success' if r.status == 'On track' else 'bg-warning text-dark' }}">{{ r.status }}</span></td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

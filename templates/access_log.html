@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Access log · Secure Login Portal{% endblock %}
+{% block content %}
+<div class="card p-4">
+  <h1 class="h4">Security access log</h1>
+  <p class="small text-muted">Every attempt to open a page without the required permission. Newest first.</p>
+  {% if rows %}
+  <table class="table table-sm mb-0">
+    <thead><tr><th>Time (UTC)</th><th>User</th><th>Role</th><th>Request</th><th>Missing permission</th><th></th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr>
+        <td class="small">{{ r['occurred_at'] }}</td>
+        <td>{{ r['username'] or 'anonymous' }}</td>
+        <td>{{ r['role'] or '-' }}</td>
+        <td><code>{{ r['method'] }} {{ r['path'] }}</code></td>
+        <td><code>{{ r['permission'] }}</code></td>
+        <td><span class="badge bg-danger">DENIED</span></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <div class="alert alert-success mb-0">No denied access attempts recorded.</div>
+  {% endif %}
+</div>
+{% endblock %}

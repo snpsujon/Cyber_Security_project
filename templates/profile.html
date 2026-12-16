@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Profile · Secure Login Portal{% endblock %}
+{% block content %}
+<div class="card p-4 mb-4">
+  <h1 class="h4">Hello, {{ user.username }}</h1>
+  <dl class="row mb-0">
+    <dt class="col-sm-3">Role</dt><dd class="col-sm-9"><span class="badge role-{{ user.role }}">{{ user.role }}</span></dd>
+    <dt class="col-sm-3">Member since</dt><dd class="col-sm-9">{{ user.created_at }}</dd>
+  </dl>
+  <a class="btn btn-outline-primary btn-sm mt-3 align-self-start" href="{{ url_for('change_password') }}">Change password</a>
+</div>
+<div class="card p-4">
+  <h2 class="h5">What your role allows</h2>
+  <p class="small text-muted">Your role is <strong>{{ user.role }}</strong>. Pages check these permissions, not your role name.</p>
+  <ul class="list-group">
+    {% for perm in ['view_profile', 'view_staff_area', 'manage_users', 'view_access_log'] %}
+      <li class="list-group-item d-flex justify-content-between">
+        <code>{{ perm }}</code>
+        {% if perm in granted %}<span class="badge bg-success">allowed</span>{% else %}<span class="badge bg-danger">denied</span>{% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

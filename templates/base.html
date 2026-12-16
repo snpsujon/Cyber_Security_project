@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>{% block title %}Secure Login Portal{% endblock %}</title>
+  {{ bootstrap.load_css() }}
+  <style>
+    body { background: #f4f6f9; }
+    .navbar-brand { font-weight: 600; letter-spacing: .02em; }
+    .card { border: 0; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    .role-guest { background: #6c757d; } .role-staff { background: #0d6efd; } .role-admin { background: #212529; }
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-md navbar-dark bg-dark mb-4">
+  <div class="container">
+    <a class="navbar-brand" href="{{ url_for('index') }}">&#128274; Secure Login Portal</a>
+    {% if user %}
+    <ul class="navbar-nav me-auto">
+      {% if can(user.role, 'view_profile') %}<li class="nav-item"><a class="nav-link" href="/profile">Profile</a></li>{% endif %}
+      {% if can(user.role, 'view_staff_area') %}<li class="nav-item"><a class="nav-link" href="/staff">Staff area</a></li>{% endif %}
+      {% if can(user.role, 'manage_users') %}<li class="nav-item"><a class="nav-link" href="/admin/users">Users</a></li>{% endif %}
+      {% if can(user.role, 'view_access_log') %}<li class="nav-item"><a class="nav-link" href="/admin/access-log">Access log</a></li>{% endif %}
+    </ul>
+    <span class="navbar-text me-3">{{ user.username }} <span class="badge role-{{ user.role }}">{{ user.role }}</span></span>
+    <form method="post" action="{{ url_for('logout') }}" class="d-inline">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn btn-outline-light btn-sm">Log out</button>
+    </form>
+    {% endif %}
+  </div>
+</nav>
+<main class="container" style="max-width: 960px">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+{{ bootstrap.load_js() }}
+{% block scripts %}{% endblock %}
+</body>
+</html>

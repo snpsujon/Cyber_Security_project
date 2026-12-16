@@ -1,0 +1,6 @@
+flask>=3.0
+flask-wtf>=1.2
+bootstrap-flask>=2.4
+bcrypt>=4.1
+requests>=2.31
+pytest>=8.0
